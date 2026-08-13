@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Three-Tier CI/CD Demo</title>
+</head>
+
+<body>
+
+<h1>Three-Tier Application</h1>
+
+<p>Frontend is running successfully.</p>
+
+<p id="backend">Checking backend...</p>
+
+<script>
+fetch('/api/health')
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById('backend').textContent =
+            'Backend: ' + data.status;
+    })
+    .catch(() => {
+        document.getElementById('backend').textContent =
+            'Backend: unavailable';
+    });
+</script>
+
+</body>
+</html>

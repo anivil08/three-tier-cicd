@@ -1,0 +1,5 @@
+node_modules/
+.env
+*.log
+kubeconfig
+secret-values.yaml
